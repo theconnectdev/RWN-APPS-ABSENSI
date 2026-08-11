@@ -1,97 +1,129 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 📱 RWN Absensi - Sistem Presensi & Portal HR Karyawan
 
-# Getting Started
+Aplikasi **RWN Absensi** adalah aplikasi mobile berbasis **React Native** (dengan TypeScript) yang dirancang sebagai portal mandiri karyawan (Employee Self-Service) untuk PT Rukun Wahana Nusantara. Aplikasi ini mencakup pencatatan kehadiran (presensi), pengajuan izin/cuti, pencatatan lembur, serta akses dokumen penting karyawan.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+---
 
-## Step 1: Start Metro
+## ✨ Fitur Utama
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+Aplikasi ini dilengkapi dengan modul-modul penting untuk operasional harian karyawan:
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+1. **🔒 Portal Login**: Otentikasi aman untuk masuk ke dashboard karyawan.
+2. **📍 Presensi Berbasis Lokasi (Geofencing)**: 
+   - Deteksi radius kantor secara real-time melalui peta interaktif berbasis SVG.
+   - Pilihan *Check In* (Masuk) & *Check Out* (Keluar) yang aman.
+   - Simulasi verifikasi wajah (*Face Recognition*) saat melakukan presensi.
+3. **📅 Pengajuan Cuti & Izin**:
+   - Formulir pengajuan izin baru (Cuti Tahunan, Izin Sakit, Izin Keperluan, dll.).
+   - Pelacakan status pengajuan secara real-time (*Disetujui*, *Menunggu*, *Ditolak*).
+4. **💼 Pencatatan Lembur (Overtime)**:
+   - Formulir pelaporan lembur kerja dengan detail durasi, tanggal, dan alasan.
+   - Riwayat lembur beserta estimasi kompensasi yang diperoleh.
+5. **📁 Portal Dokumen**:
+   - Unduh dan lihat dokumen administrasi penting seperti Kontrak Kerja, Slip Gaji Bulanan, SK Jabatan, sertifikat training, dan KPI.
+   - Fitur pencarian dokumen yang cepat.
+6. **📊 Dashboard Informatif**:
+   - Log aktivitas terbaru karyawan.
+   - Log mingguan status kehadiran (*Present*, *Sick*, *Off*, dll.).
 
-```sh
-# Using npm
-npm start
+---
 
-# OR using Yarn
-yarn start
+## 🛠️ Prasyarat (Prerequisites)
+
+Sebelum memasang aplikasi, pastikan komputer Anda telah memenuhi persyaratan berikut:
+
+- **Node.js**: Versi `>= 22.11.0` (Sangat disarankan menggunakan versi LTS terbaru).
+- **Package Manager**: npm (bawaan Node.js) atau Yarn.
+- **Android Development**:
+  - Android Studio dan Android SDK terinstal.
+  - Device Android fisik (dengan USB Debugging aktif) atau Android Virtual Device (AVD / Emulator).
+- **iOS Development** (Khusus macOS):
+  - Xcode terinstal.
+  - CocoaPods terinstal (`sudo gem install cocoapods` atau via Homebrew).
+  - Emulator iOS / Simulator Xcode.
+
+---
+
+## ⚙️ Langkah Instalasi
+
+Ikuti langkah-langkah di bawah ini untuk memasang dan menjalankan aplikasi secara lokal:
+
+### 1. Klon Repositori
+Klon repositori ini ke dalam direktori lokal Anda:
+```bash
+git clone https://github.com/theconnectdev/RWN-APPS-ABSENSI.git
+cd absensiRwn
 ```
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+### 2. Instal Dependensi Node.js
+Jalankan perintah berikut untuk mengunduh semua library yang diperlukan:
+```bash
+npm install
+# atau menggunakan yarn
+yarn install
 ```
 
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
+### 3. Instal Dependensi Native iOS (Khusus macOS)
+Jika Anda menggunakan macOS dan ingin menjalankan versi iOS, lakukan instalasi CocoaPods:
+```bash
+# Instal Ruby Bundler (jika pertama kali)
 bundle install
-```
 
-Then, and every time you update your native dependencies, run:
-
-```sh
+# Jalankan instalasi Pods
 bundle exec pod install
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+---
 
-```sh
-# Using npm
+## 🚀 Cara Menjalankan Aplikasi
+
+Pastikan Emulator/Simulator Anda sudah berjalan, atau perangkat fisik Anda telah terhubung.
+
+### Langkah 1: Jalankan Metro Bundler
+Jalankan server Metro bundler sebagai jembatan JavaScript React Native:
+```bash
+npm start
+# atau
+yarn start
+```
+
+### Langkah 2: Jalankan Aplikasi di Android / iOS
+Buka terminal baru di direktori root proyek Anda, lalu jalankan perintah sesuai platform yang diinginkan:
+
+#### Untuk Android:
+```bash
+npm run android
+# atau
+yarn android
+```
+
+#### Untuk iOS:
+```bash
 npm run ios
-
-# OR using Yarn
+# atau
 yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+---
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## 📂 Struktur Folder Proyek
 
-## Step 3: Modify your app
+Berikut penjelasan singkat mengenai struktur direktori proyek ini:
 
-Now that you have successfully run the app, let's make changes!
+```text
+absensiRwn/
+├── __tests__/            # Folder untuk pengujian unit (Jest)
+├── android/              # Pengaturan proyek native Android
+├── ios/                  # Pengaturan proyek native iOS
+├── assets/               # Aset gambar, ikon, dan resource media
+├── App.tsx               # Entry point utama & Alur logika aplikasi
+├── app.json              # Konfigurasi nama aplikasi React Native
+├── package.json          # Daftar dependensi dan script npm
+├── tsconfig.json         # Konfigurasi TypeScript
+└── .gitignore            # File yang diabaikan oleh Git (termasuk build output & *.apk)
+```
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+---
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+## 🧑‍💻 Pengembang
+Dikembangkan untuk kebutuhan internal **PT Rukun Wahana Nusantara**.
