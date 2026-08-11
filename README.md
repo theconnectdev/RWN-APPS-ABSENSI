@@ -1,6 +1,6 @@
 # 📱 RWN Absensi - Sistem Presensi & Portal HR Karyawan
 
-Aplikasi **RWN Absensi** adalah aplikasi mobile berbasis **React Native** (dengan TypeScript) yang dirancang sebagai portal mandiri karyawan (Employee Self-Service) untuk PT Rukun Wahana Nusantara. Aplikasi ini mencakup pencatatan kehadiran (presensi), pengajuan izin/cuti, pencatatan lembur, serta akses dokumen penting karyawan.
+Aplikasi **RWN Absensi** adalah aplikasi mobile berbasis **React Native** (dengan TypeScript) yang dirancang sebagai portal mandiri karyawan (Employee Self-Service). Aplikasi ini mencakup pencatatan kehadiran (presensi), pengajuan izin/cuti, pencatatan lembur, serta akses dokumen penting karyawan.
 
 ---
 
@@ -126,4 +126,4 @@ absensiRwn/
 ---
 
 ## 🧑‍💻 Pengembang
-Dikembangkan untuk kebutuhan internal **PT Rukun Wahana Nusantara**.
+Dikembangkan untuk kebutuhan internal.
